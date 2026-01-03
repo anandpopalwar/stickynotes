@@ -1,0 +1,22 @@
+.card {
+  position: absolute;
+  width: 300px;
+  height: 150px;
+  // border: 2px solid #666666;
+  border-radius: 5px;
+  
+  .header {
+    --webkit-user-select: none;
+    background-color: #ffd739;
+    cursor: grab;
+    font-weight: 500;
+    padding: 2px 6px;
+  }
+
+  .content {
+    background-color: #ffe372;
+    height: 100%;
+    font-weight: 400;
+    padding: 2px 6px;
+  }
+}
