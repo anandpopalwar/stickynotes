@@ -97,7 +97,7 @@ const Board = () => {
     let root = document.getElementById("root")?.getBoundingClientRect();
     console.log(root);
 
-    let id: any = new Date();
+    let id: any = new Date().getTime();
     if (!root) return;
 
     console.log({ x: e.clientX, y: e.clientY });
@@ -114,20 +114,24 @@ const Board = () => {
       // z: 2,
     };
 
-    let _notes = { ...notes };
+    // let _notes = { ...notes };
     // Object.keys(_notes).forEach((key: any) => {
     //   _notes[key]["z"] = 1;
     // });
 
-    _notes[id] = { ...item };
-    setNotes({ ..._notes });
+    // _notes[id] = { ...item };
+    setNotes((p) => ({
+      ...p,
+
+      [id]: { ...item },
+    }));
   };
 
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
 
-    document.addEventListener("click", addItem, { signal });
+    document.addEventListener("dblclick", addItem, { signal });
 
     return () => {
       controller.abort();
