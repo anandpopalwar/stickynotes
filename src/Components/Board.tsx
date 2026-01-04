@@ -8,6 +8,7 @@ type NoteType = {
   content: string;
   x: number;
   y: number;
+  // z: number;
 };
 
 type NotesMap = Record<number, NoteType>;
@@ -16,10 +17,11 @@ const Board = () => {
   const [notes, setNotes] = useState<NotesMap>({
     1: {
       id: 1,
-      title: "first Note",
+      title: "first note",
       content: "date tommorow",
       x: 100,
       y: 100,
+      // z: 0,
     },
     2: {
       id: 2,
@@ -27,6 +29,7 @@ const Board = () => {
       content: "ballpark at 7:30 am",
       x: 300,
       y: 180,
+      // z: 0,
     },
   });
 
@@ -45,8 +48,8 @@ const Board = () => {
   const handleMouseMove = (e: MouseEvent) => {
     if (draggingId.current === null) return;
 
-    console.log("clientX ", e.clientX);
-    console.log("start.current.x ", start.current.x);
+    console.log("clientX : ", e.clientX, "clientY : ", e.clientY);
+    // console.log("start.current.x ", start.current.x);
 
     // clientX => current cursor position data
     // start => starting box postion data
@@ -67,8 +70,7 @@ const Board = () => {
           ...prev[id],
           x: prev[id].x + dx,
           y: prev[id].y + dy,
-          // x: prev[id].x + dx,
-          // y: prev[id].y + dy,
+          z: 2,
         },
       };
     });
@@ -80,10 +82,68 @@ const Board = () => {
     document.removeEventListener("mouseup", handleMouseUp);
   };
 
+  const onContentChange = (id: number, value: string, type: string) => {
+    setNotes((prev) => {
+      return {
+        ...prev,
+        [id]: {
+          ...prev[id],
+          [type]: value,
+        },
+      };
+    });
+  };
+  const addItem = (e: MouseEvent) => {
+    let root = document.getElementById("root")?.getBoundingClientRect();
+    console.log(root);
+
+    let id: any = new Date();
+    if (!root) return;
+
+    console.log({ x: e.clientX, y: e.clientY });
+
+    const x = e.clientX - root?.left;
+    const y = e.clientY - root?.top; // console.log({ x: e.screenX, y: e.screenY });
+
+    let item = {
+      id,
+      title: "",
+      content: "",
+      x,
+      y,
+      // z: 2,
+    };
+
+    let _notes = { ...notes };
+    // Object.keys(_notes).forEach((key: any) => {
+    //   _notes[key]["z"] = 1;
+    // });
+
+    _notes[id] = { ...item };
+    setNotes({ ..._notes });
+  };
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    document.addEventListener("click", addItem, { signal });
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
+
   return (
     <>
+      {console.log(notes)}
       {Object.values(notes).map((note) => (
-        <Note key={note.id} data={note} onMouseDown={handleMouseDown} />
+        <Note
+          key={note.id}
+          data={note}
+          onMouseDown={handleMouseDown}
+          onContentChange={onContentChange}
+        />
       ))}
     </>
   );

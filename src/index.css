@@ -1,11 +1,11 @@
 :root {
-  font-family: Arial, Helvetica, sans-serif;
+
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: light dark;
   color: rgb(35, 35, 35);
-  background-color: snow;
+  /* background-color: snow; */
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
